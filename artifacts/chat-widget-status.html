@@ -1,0 +1,292 @@
+<title>Homesly Chat Rollout</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+  /* Layout: one column of site cards (two-up on wide screens), grouped by GHL sub-account, then the gaps and open items */
+  :root {
+    --bg: #f5f6f4;
+    --surface: #ffffff;
+    --fg: #1d2622;
+    --muted: #5d6963;
+    --line: #dde2de;
+    --accent: #2f5d50;
+    --ok: #1f7a4a;
+    --ok-bg: #e3f2e9;
+    --warn: #8a5a00;
+    --warn-bg: #fbf0d9;
+    --off: #6b6f72;
+    --off-bg: #eceeef;
+    --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141a17; --surface: #1c2420; --fg: #e6ebe8; --muted: #9aa69f; --line: #2c3631;
+      --accent: #8cc4b2; --ok: #7fd3a3; --ok-bg: #1d3427; --warn: #f0c46b; --warn-bg: #3a2f17;
+      --off: #a7adb0; --off-bg: #2a2f31; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141a17; --surface: #1c2420; --fg: #e6ebe8; --muted: #9aa69f; --line: #2c3631;
+    --accent: #8cc4b2; --ok: #7fd3a3; --ok-bg: #1d3427; --warn: #f0c46b; --warn-bg: #3a2f17;
+    --off: #a7adb0; --off-bg: #2a2f31; color-scheme: dark;
+  }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 32px 56px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 40px; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.01em; }
+  h2 { font-size: 1.35rem; font-weight: 700; }
+  h3 { font-size: 1.15rem; font-weight: 500; }
+  p { margin: 0; }
+  .eyebrow { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+  header { display: grid; gap: 12px; }
+  .lede { color: var(--muted); max-width: 65ch; }
+  .summary { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.95rem; }
+  .summary b { font-variant-numeric: tabular-nums; }
+  section { display: grid; gap: 16px; }
+  .section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+  .section-head .sub { color: var(--muted); font-size: 0.9rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 18px 16px; display: grid; gap: 12px; min-width: 0; }
+  .card-top { display: flex; align-items: flex-start; gap: 12px; }
+  .swatch { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 3px solid; margin-top: 2px; }
+  .card-title { display: grid; gap: 2px; min-width: 0; }
+  .site { color: var(--muted); font-size: 0.92rem; overflow-wrap: anywhere; }
+  .site a { color: var(--accent); }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill { font-size: 0.78rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .pill.off { background: var(--off-bg); color: var(--off); }
+  dl { margin: 0; display: grid; grid-template-columns: 8.5em 1fr; gap: 6px 12px; font-size: 0.93rem; }
+  dt { color: var(--muted); }
+  dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  code { font-family: var(--font-mono); font-size: 0.82rem; }
+  .note { font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 10px; color: var(--muted); }
+  .note strong { color: var(--warn); font-weight: 600; }
+  .table-scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.93rem; min-width: 560px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  .flow { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 10px; max-width: 80ch; }
+  .flow ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+  ul.items { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; max-width: 80ch; }
+  footer { color: var(--muted); font-size: 0.85rem; }
+  @media (max-width: 420px) { dl { grid-template-columns: 1fr; gap: 0 0; } dt { margin-top: 6px; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Homesly Stays · GoHighLevel · status at 3 Nov 2026</span>
+    <h1>Hotel website chat rollout</h1>
+    <p class="lede">Each hotel website now has its own chat window that answers as that hotel's concierge. When a guest starts a chat, the team gets one email at support@homeslystays.com, sent from that hotel's own address. A guest who chats again within 24 hours doesn't trigger another email.</p>
+    <div class="summary">
+      <span><b>7 / 7</b> sites live</span>
+      <span><b>7 / 7</b> passed the phone-size check</span>
+      <span><b>7 / 7</b> notification workflows published</span>
+      <span><b>3</b> hotels not yet covered (County, Hampton, Berwick)</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-head"><h2>Homesly Stays Ltd</h2><span class="sub">GHL sub-account G6ABU3lQJ7pCBvmmZNek</span></div>
+    <div class="grid">
+      <article class="card">
+        <div class="card-top">
+          <span class="swatch" style="background:#427054;border-color:#C79A56" aria-hidden="true"></span>
+          <div class="card-title"><h3>The Station Hotel, Portsoy</h3><span class="site"><a href="https://stationhotelportsoy.co.uk/">stationhotelportsoy.co.uk</a></span></div>
+        </div>
+        <div class="pills"><span class="pill ok">Live</span><span class="pill ok">Phone check passed</span><span class="pill ok">Email alert on</span></div>
+        <dl>
+          <dt>Concierge</dt><dd>Station Hotel Portsoy Concierge · GPT 4.1 · Auto-Pilot</dd>
+          <dt>Widget</dt><dd><code>6ae7a17befad0ef7c0ce34b2</code></dd>
+          <dt>Installed via</dt><dd>WPCode snippet #5725</dd>
+          <dt>Alert sent from</dt><dd>reception@bookings.stationhotelportsoy.co.uk</dd>
+        </dl>
+        <p class="note">Test answer: breakfast £12, 7–10am weekdays, 8–9:30am weekends.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="swatch" style="background:#084A34;border-color:#BF943A" aria-hidden="true"></span>
+          <div class="card-title"><h3>The Woodman Inn, Burneston</h3><span class="site"><a href="https://thewoodmaninnburneston.com/">thewoodmaninnburneston.com</a></span></div>
+        </div>
+        <div class="pills"><span class="pill ok">Live</span><span class="pill ok">Phone check passed</span><span class="pill ok">Email alert on</span></div>
+        <dl>
+          <dt>Concierge</dt><dd>Woodman Inn Concierge · GPT 4.1 · Auto-Pilot</dd>
+          <dt>Widget</dt><dd><code>6ae7ae5e03d93fc5216a6d5c</code></dd>
+          <dt>Installed via</dt><dd>WPCode Header &amp; Footer → Footer</dd>
+          <dt>Alert sent from</dt><dd>enquiries@bookings.woodmaninnpub.com</dd>
+        </dl>
+        <p class="note">Test answer: well-behaved dogs welcome in set rooms, the bar and the garden, no charge.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="swatch" style="background:#1B2A5C;border-color:#C9A54C" aria-hidden="true"></span>
+          <div class="card-title"><h3>The Park Hotel, Montrose</h3><span class="site"><a href="https://theparkhotelmontrose.co.uk/">theparkhotelmontrose.co.uk</a></span></div>
+        </div>
+        <div class="pills"><span class="pill ok">Live</span><span class="pill ok">Phone check passed</span><span class="pill ok">Email alert on</span></div>
+        <dl>
+          <dt>Concierge</dt><dd>Park Hotel Montrose Concierge · GPT 4.1 · Auto-Pilot</dd>
+          <dt>Widget</dt><dd><code>6ae7b510efad0ef7c0d30013</code></dd>
+          <dt>Installed via</dt><dd>WPCode snippet #2138</dd>
+          <dt>Alert sent from</dt><dd>reception@bookings.theparkhotelmontrose.co.uk</dd>
+        </dl>
+        <p class="note">Test answer: free on-site parking, first come first served.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="swatch" style="background:#333333;border-color:#890B1A" aria-hidden="true"></span>
+          <div class="card-title"><h3>The George Hotel, Montrose</h3><span class="site"><a href="https://thegeorgehotel.uk/">thegeorgehotel.uk</a></span></div>
+        </div>
+        <div class="pills"><span class="pill ok">Live</span><span class="pill ok">Phone check passed</span><span class="pill ok">Email alert on</span><span class="pill warn">Knowledge gap</span></div>
+        <dl>
+          <dt>Concierge</dt><dd>George Hotel Montrose Concierge · GPT 4.1 · Auto-Pilot</dd>
+          <dt>Widget</dt><dd><code>6ae8893f4a1ccfe789be9c30</code></dd>
+          <dt>Installed via</dt><dd>WPCode snippet #923</dd>
+          <dt>Alert sent from</dt><dd>reception@mail.thegeorge-montrose.co.uk</dd>
+        </dl>
+        <p class="note"><strong>Add to knowledge base:</strong> check-out time. The bot offered to ask the team instead.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Homesly Hotels</h2><span class="sub">GHL sub-account TXL1QCJ8jeWbPLHMRqBL</span></div>
+    <div class="grid">
+      <article class="card">
+        <div class="card-top">
+          <span class="swatch" style="background:#4C1B6B;border-color:#4C1B6B" aria-hidden="true"></span>
+          <div class="card-title"><h3>homeslystays.com (group site)</h3><span class="site"><a href="https://homeslystays.com/">homeslystays.com</a></span></div>
+        </div>
+        <div class="pills"><span class="pill ok">Live</span><span class="pill ok">Phone check passed</span><span class="pill ok">Email alert on</span><span class="pill warn">Default greeting</span></div>
+        <dl>
+          <dt>Concierge</dt><dd>Homesly Hotels AI Concierge (shared) · GPT 4.1 · Auto-Pilot</dd>
+          <dt>Widget</dt><dd><code>6ae89ac824d3703ff0e12b91</code></dd>
+          <dt>Installed via</dt><dd>WPCode snippet #1110</dd>
+          <dt>Alert sent from</dt><dd>noreply@bookings.homeslystays.com</dd>
+        </dl>
+        <p class="note"><strong>To tidy:</strong> the chat window still shows GHL's default title and intro ("Have a question?"). Test answer: asked which region of Scotland, to match a hotel.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="swatch" style="background:#113D48;border-color:#1CA8CB" aria-hidden="true"></span>
+          <div class="card-title"><h3>Central Hotel, Gloucester</h3><span class="site"><a href="https://centralhotel.uk/">centralhotel.uk</a></span></div>
+        </div>
+        <div class="pills"><span class="pill ok">Live</span><span class="pill ok">Phone check passed</span><span class="pill ok">Email alert on</span><span class="pill warn">Knowledge gap</span></div>
+        <dl>
+          <dt>Concierge</dt><dd>Central Hotel Gloucester Concierge · GPT 4.1 · Auto-Pilot</dd>
+          <dt>Widget</dt><dd><code>6ae8c1a2e1c22f053e09727f</code></dd>
+          <dt>Installed via</dt><dd>WPCode snippet #518</dd>
+          <dt>Alert sent from</dt><dd>noreply@bookings.centralhotel.uk</dd>
+        </dl>
+        <p class="note"><strong>Add to knowledge base:</strong> family rooms. Station distance answered correctly (about a five-minute walk).</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="swatch" style="background:#4E7F86;border-color:#9BBDC4" aria-hidden="true"></span>
+          <div class="card-title"><h3>The Coach House, Otterburn</h3><span class="site"><a href="https://coachhouseotterburn.co.uk/">coachhouseotterburn.co.uk</a></span></div>
+        </div>
+        <div class="pills"><span class="pill ok">Live</span><span class="pill ok">Phone check passed</span><span class="pill ok">Email alert on</span><span class="pill warn">Check answer</span></div>
+        <dl>
+          <dt>Concierge</dt><dd>Coach House Otterburn Concierge · GPT 4.1 · Auto-Pilot</dd>
+          <dt>Widget</dt><dd><code>6ae99c57395ef6b4892784c6</code></dd>
+          <dt>Installed via</dt><dd>WPCode Header &amp; Footer → Footer. Opens from the site's own launcher (Chat via Live Chat); WhatsApp option unchanged</dd>
+          <dt>Alert sent from</dt><dd>reception@bookings.coachhouseotterburn.co.uk</dd>
+        </dl>
+        <p class="note"><strong>Please confirm:</strong> the bot says there is no full restaurant (breakfast and an evening lounge bar only), but the site is branded "Hotel &amp; Restaurant". Dogs: pet-friendly rooms on request.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Not on a hotel website yet</h2></div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Hotel or agent</th><th>Sub-account</th><th>Status</th><th>Waiting on</th></tr></thead>
+        <tbody>
+          <tr><td>The County Hotel, Selkirk</td><td>Homesly Stays Ltd</td><td><span class="pill off">No dedicated agent</span></td><td>County knowledge base document</td></tr>
+          <tr><td>The Hampton Hotel, Llandrindod Wells</td><td>Homesly Hotels</td><td><span class="pill off">No dedicated agent</span></td><td>Hampton knowledge base document</td></tr>
+          <tr><td>Homesly Guest Rooms, Berwick</td><td>Homesly Hotels</td><td><span class="pill off">Agent switched off</span></td><td>Decision to switch on and add a widget</td></tr>
+          <tr><td>Homesly Stays Ltd AI Concierge (shared)</td><td>Homesly Stays Ltd</td><td><span class="pill ok">On · Auto-Pilot</span></td><td>Answers Facebook and Instagram, plus the "Homesly Stays Website Chat" widget. SMS not connected; email channel off</td></tr>
+          <tr><td>Homesly Hotels AI Concierge (shared)</td><td>Homesly Hotels</td><td><span class="pill ok">On · Auto-Pilot</span></td><td>Answers Facebook, Instagram and the homeslystays.com chat. SMS not connected; email channel off</td></tr>
+          <tr><td>Old Booking Assistants (Central, Homesly Hotels)</td><td>Both</td><td><span class="pill off">Off</span></td><td>Nothing; channels removed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>What happens when a guest chats</h2></div>
+    <div class="flow">
+      <ol>
+        <li>The guest opens the chat on a hotel website and sends a message.</li>
+        <li>That hotel's concierge replies automatically, using only that hotel's knowledge base.</li>
+        <li>GHL tags the contact <code>chat-widget-lead</code> and <code>source-&lt;hotel&gt;</code>.</li>
+        <li>If the guest hasn't chatted in the last 24 hours, one email goes to support@homeslystays.com from the hotel's own address. It includes a link to the conversation in GHL.</li>
+        <li>Someone on the team checks the thread and takes over for anything the bot can't settle, such as bookings, prices or special requests.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Open items</h2><span class="sub">Owner shown where agreed; the rest are still to be assigned</span></div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Item</th><th>What's needed</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr><td>Berwick</td><td>Decide whether to switch the Berwick concierge on and give it a website widget</td><td>Mubashir</td></tr>
+          <tr><td>George check-out time</td><td>Add check-out time to the George knowledge base</td><td><span class="pill off">To confirm</span></td></tr>
+          <tr><td>Central family rooms</td><td>Add family-room details to the Central knowledge base</td><td><span class="pill off">To confirm</span></td></tr>
+          <tr><td>Coach House restaurant wording</td><td>Confirm whether there is a restaurant, then correct the knowledge base or the site</td><td><span class="pill off">To confirm</span></td></tr>
+          <tr><td>homeslystays.com widget title</td><td>Replace GHL's default title and intro ("Have a question?") with a Homesly greeting</td><td><span class="pill off">To confirm</span></td></tr>
+          <tr><td>Real-phone check</td><td>Open each site on an actual phone: bubble above WhatsApp, chat opens, right hotel answers</td><td><span class="pill off">To confirm</span></td></tr>
+          <tr><td>SMS</td><td>Not connected in either sub-account. Decide whether to connect a phone number, then add SMS to the shared concierges</td><td>Mubashir</td></tr>
+          <tr><td>Homesly Hotels Facebook, Instagram</td><td>Confirm which Facebook and Instagram pages are connected to the Homesly Hotels shared concierge</td><td><span class="pill off">To confirm</span></td></tr>
+          <tr><td>Opportunities pipeline for leads</td><td>Handover #15: replicate the "Guest enquiries" pipeline in Homesly Hotels and add the bookings value automation</td><td><span class="pill off">To confirm</span></td></tr>
+          <tr><td>Welcome email workflows</td><td>Handover #8–11: Central (ready), Coach House (needs the Cloudbeds sync to write to Homesly Hotels), Hampton (needs its knowledge base), Stays Ltd hotels (needs the County knowledge base)</td><td><span class="pill off">To confirm</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>How to add a new hotel</h2><span class="sub">The pattern used for all seven sites above</span></div>
+    <div class="flow">
+      <ol>
+        <li><b>Pick the sub-account.</b> Use the one that holds the hotel's sending domain (bookings.&lt;hotel domain&gt;). The widget, concierge and notification workflow all live there.</li>
+        <li><b>Knowledge base.</b> Upload the hotel's knowledge base document in that sub-account. Snapshots don't copy knowledge base files, so check it isn't empty.</li>
+        <li><b>Concierge.</b> Create or reuse the hotel's agent: GPT 4.1, Auto-Pilot, its own knowledge base trigger, and the one-property rule (answer only about this hotel; never list the other hotels unless asked).</li>
+        <li><b>Branding.</b> Take two colours from the hotel's site or logo (a dark primary that keeps white text readable, plus an accent), and make a 300×300 avatar from the logo on a plain background.</li>
+        <li><b>Widget.</b> Sites → Chat Widget → New → <b>Live chat</b>. Check the Agent tab exists, otherwise you picked SMS/Email by mistake. Name it "&lt;Hotel&gt; Chat", use a custom theme in the hotel colours, set the welcome message plus Chat window → Title &amp; intro to "Hi! I'm the Concierge for &lt;Hotel&gt;…", upload the avatar, then Save.</li>
+        <li><b>Connect the concierge.</b> Agent → Deploy → Live chat → select only the new widget → Add channel.</li>
+        <li><b>Notification workflow.</b> Duplicate another hotel's "– Chat Notification" in the same sub-account and change:
+          <ul>
+            <li>the trigger's "Live chat is" widget</li>
+            <li>the <code>source-&lt;hotel&gt;</code> tag</li>
+            <li>the <code>chat-notified-&lt;hotel&gt;</code> tag, in the condition, the "set cooldown" step and the "clear cooldown" step</li>
+            <li>the email's From name and address, subject, site line and conversation link (it must use this sub-account's location ID)</li>
+          </ul>
+          In Settings, choose the hotel's sender domain explicitly, never "All domains". It stays Draft until a person publishes it.</li>
+        <li><b>Install.</b> In WordPress, add a WPCode HTML snippet: Site Wide Footer, Active. Lift the GHL bubble 70px above the WhatsApp button, and drop it to 20px while the chat is open. Reload the snippet to check the location stuck. If it reverts to Header, use Code Snippets → Header &amp; Footer → Footer instead. If the site has its own chat launcher, hide the GHL bubble and open the widget from the launcher.</li>
+        <li><b>Test.</b> On desktop and at phone width, check that the widget loads once and the bubble sits above WhatsApp. Ask a hotel-specific question and check the right hotel answers. Confirm only that hotel's workflow ran and one email arrived, from the hotel's own address.</li>
+        <li><b>Tidy up.</b> Delete the "Guest Visitor" test contact by hand, add the hotel to this page and to CLAUDE.md, and note any knowledge gaps the test showed.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>Maintained by Homesly operations (support@homeslystays.com). Updated 3 Nov 2026.</footer>
+</div>

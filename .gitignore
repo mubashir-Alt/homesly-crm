@@ -1,0 +1,8 @@
+# Secrets and local config: never commit
+.mcp.json
+.env
+.env.*
+*token*
+*Token*
+*TOKEN*
+.claude/settings.local.json

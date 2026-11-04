@@ -1,0 +1,216 @@
+# Homesly Stays — GHL CRM
+
+Source: *Homesly GHL Build Handover* (30 Oct 2026). Operator: Mubashir Ahmed (support@homeslystays.com).
+
+## Rules
+
+- **Every workflow you build stays as Draft. A human publishes.** Never click Publish or toggle a workflow to Published, even if asked to "finish" or "go live". Tell the user it's ready for review and leave publishing to them.
+- Never write API keys, tokens, Cloudbeds keys, Wi-Fi network details/passwords, door/key-safe codes or any other credentials into this repo, this file, chat or agent prompts.
+- In every workflow's Settings, set the Sender Domain explicitly. Never leave it on "All domains" (see Tech notes 1 & 3).
+- Reply-to for all hotel teams: `support@homeslystays.com`.
+
+---
+
+## Sub-accounts & IDs
+
+| Sub-account | Location ID | Role |
+|---|---|---|
+| Homesly Hotels | `TXL1QCJ8jeWbPLHMRqBL` | HUB: Berwick, Central, Coach House, Hampton |
+| Homesly Stays Ltd | `G6ABU3lQJ7pCBvmmZNek` | SPOKE: Station, Woodman, Park, George, County |
+
+**Shared AI Concierge agents** (Auto-Pilot, GPT 4.1, serve the parent site homeslystays.com):
+- Homesly Hotels AI Concierge: `uNRNlv4oAycvcNAsQOvj`
+- Homesly Stays Ltd AI Concierge: `E22vnUM44PdBMgZ5Ij00`
+
+**Live chat widget on homeslystays.com:** Widget ID `6ae89ac824d3703ff0e12b91` (Live chat type, in Homesly Hotels), WPCode snippet #1110. The old All-in-one widget `6ae25bedaf8e5d4271a08734` is unassigned but kept.
+
+---
+
+## Chat widget deployment (as of 3 Nov 2026)
+
+All active agents: GPT 4.1, Auto-Pilot. Every hotel widget is **Live chat** type (only Live chat widgets can be filtered in the workflow trigger "Live chat is"). Each hotel concierge answers Live chat on its own widget only. Each notification workflow: trigger Customer replied + Reply channel = Live chat + Live chat is = <widget>; tags `chat-widget-lead` + `source-<hotel>`; 24h cooldown tag `chat-notified-<hotel>`; one internal email to support@homeslystays.com; sender domain set explicitly. All Published.
+
+### Homesly Stays Ltd
+| Agent | ID | Mode | Channels | Widget | Website / install | Notification workflow (sender) |
+|---|---|---|---|---|---|---|
+| Station Hotel Portsoy Concierge | `AExXpAulJzc85smtaISK` | Auto-Pilot | Live chat (own widget) | `6ae7a17befad0ef7c0ce34b2` | stationhotelportsoy.co.uk, WPCode #5725 (bubble offset 170px) | Station Hotel – Chat Notification (reception@bookings.stationhotelportsoy.co.uk) |
+| Woodman Inn Concierge | `znX22TtRJunsnVc5vUta` | Auto-Pilot | Live chat (own widget) | `6ae7ae5e03d93fc5216a6d5c` | thewoodmaninnburneston.com, WPCode Header & Footer → Footer (snippet #5408 inactive) | Woodman Inn – Chat Notification (enquiries@bookings.woodmaninnpub.com) |
+| Park Hotel Montrose Concierge | `mT8MBaGV6eAEDH64KQIe` | Auto-Pilot | Live chat (own widget) | `6ae7b510efad0ef7c0d30013` | theparkhotelmontrose.co.uk, WPCode #2138 | Park Hotel – Chat Notification (reception@bookings.theparkhotelmontrose.co.uk) |
+| George Hotel Montrose Concierge | `x1XegJ2TZSERXnUAgnHh` | Auto-Pilot | Live chat (own widget) | `6ae8893f4a1ccfe789be9c30` | thegeorgehotel.uk, WPCode #923 | George Hotel – Chat Notification (reception@mail.thegeorge-montrose.co.uk) |
+| Homesly Stays Ltd AI Concierge (shared) | `E22vnUM44PdBMgZ5Ij00` | Auto-Pilot | Facebook, Instagram; Live chat narrowed to "Homesly Stays Website Chat"; **SMS not connected**; Email off | — | — | old shared workflow `bfa0ee8d-…` = Draft |
+| Central Booking Assistant (old) | `C6xCNTIOxy7lPvNxeZSD` | Off | none | — | — | — |
+| County Hotel Selkirk | no dedicated agent | — | — | none | — | waiting on County KB |
+
+### Homesly Hotels
+| Agent | ID | Mode | Channels | Widget | Website / install | Notification workflow (sender) |
+|---|---|---|---|---|---|---|
+| Homesly Hotels AI Concierge (shared) | `uNRNlv4oAycvcNAsQOvj` | Auto-Pilot | Facebook, Instagram; Live chat on `6ae89ac8…` only; **SMS not connected**; Email off | `6ae89ac824d3703ff0e12b91` | homeslystays.com, WPCode #1110 | Homeslystays – Chat Notification `3d36b3fe-…` (noreply@bookings.homeslystays.com) |
+| Central Hotel Gloucester Concierge | `4AhoUB3kFQUbYb1JJHDJ` | Auto-Pilot | Live chat (own widget) | `6ae8c1a2e1c22f053e09727f` | centralhotel.uk, WPCode #518 | Central Hotel – Chat Notification `f8208e8d-…` (noreply@bookings.centralhotel.uk) |
+| Coach House Otterburn Concierge | `PJeiIUZeTbRZqhTCyfWf` | Auto-Pilot | Live chat (own widget) | `6ae99c57395ef6b4892784c6` | coachhouseotterburn.co.uk, WPCode Header & Footer → Footer (snippet #5516 inactive). GHL bubble hidden; the site's own launcher (#hm-chat) "Chat via Live Chat" opens it. Old chat.homeslygroup.co.uk bot unlinked 3 Nov (launcher `WEBCHAT_IFRAME_URL = ""`); WhatsApp option kept | Coach House – Chat Notification `20acb890-…` (reception@bookings.coachhouseotterburn.co.uk) |
+| Berwick Concierge | `32Wkg2MakTnA1VNf0mX0` | Off | none | none | — | — |
+| Homesly Hotels Booking Assistant (old) | `EXMyNXYc11xWdhA7lqMk` | Off | none | — | — | — |
+| Hampton Hotel | no dedicated agent | — | — | none | — | waiting on Hampton KB |
+
+**Install snippet pattern:** GHL loader script + a Shadow DOM `<style>` injected into `chat-widget` that lifts `.lc_text-widget--bubble` above the site's WhatsApp button (WhatsApp height + 70px) and drops it to 20px when `.lc_text-widget--active`. Coach House instead hides the bubble and calls `window.leadConnector.chatWidget.openWidget()`.
+
+**WPCode quirk:** on thewoodmaninnburneston.com and coachhouseotterburn.co.uk a normal snippet's location reverts to Site Wide Header and does not output. Use Code Snippets → Header & Footer → Footer instead.
+
+**Notification email link:** each email's "Open the conversation" link must point at the workflow's own sub-account (`…/v2/location/<locationId>/conversations/conversations`).
+
+### Open chat-rollout items (3 Nov 2026)
+| Item | Needed | Owner |
+|---|---|---|
+| Berwick | Decide whether to switch on the Berwick concierge and give it a widget | Mubashir |
+| George check-out time | Add to George KB | to confirm |
+| Central family rooms | Add to Central KB | to confirm |
+| Coach House restaurant wording | Bot says "no full restaurant", but the site says "Hotel & Restaurant"; confirm, then fix the KB or the site | to confirm |
+| homeslystays.com widget title | Replace GHL default title/intro ("Have a question?") on widget `6ae89ac8…` | to confirm |
+| Real-phone check | Mobile was tested at 390px in desktop Chrome only | to confirm |
+| SMS | Not connected in either sub-account; decide whether to connect an LC phone number, then add the SMS channel to the shared concierges | Mubashir (decision) |
+| Homesly Hotels Facebook / Instagram | Confirm the pages connected to the shared concierge `uNRNlv4oAycvcNAsQOvj` | to confirm |
+| Opportunities pipeline for leads | Handover #15 | to confirm |
+| Welcome email workflows | Handover #8–11 (blockers as in the Build queue table) | to confirm |
+| Test contacts | "Guest Visitor" test contacts must be deleted by a human (permanent delete) | Mubashir |
+
+### How to add a new hotel (chat widget pattern)
+1. **Sub-account:** use the one that holds the hotel's sending domain. Widget, agent and workflow all live there.
+2. **KB:** upload the hotel KB doc there (snapshots don't copy KB files).
+3. **Concierge:** GPT 4.1, Auto-Pilot, its own KB trigger, one-property rule, and opening line "Hi! I'm the Concierge for <Hotel>. How can I help with your stay?"
+4. **Branding:** dark primary that keeps white text readable, plus an accent, both from the site or logo. Avatar is 300×300 from the logo.
+5. **Widget:** Sites → Chat Widget → New → **Live chat**. Confirm the Agent tab exists; if not, it's the SMS/Email type. Name it "<Hotel> Chat", set a custom theme (swatch indexes: 0 bubble, 2 header, 3 button, 5 avatar border, 6 visitor message), set the welcome message plus Chat window → Title & intro, upload the avatar, then Save.
+6. **Deploy:** Agent → Deploy → Live chat → this widget only → Add channel (saves instantly).
+7. **Workflow:** duplicate a "<Hotel> – Chat Notification" in the same sub-account. Change:
+   - the trigger widget
+   - `source-<hotel>`
+   - `chat-notified-<hotel>`, in three places: the condition, set cooldown and clear cooldown
+   - From name and email, subject, site line, conversation-link location ID
+   - Settings sender domain explicitly, plus the sender name and email
+
+   Leave it **Draft**; a human publishes.
+8. **Install:** WPCode HTML snippet, Site Wide Footer, Active. Bubble bottom = WhatsApp button top-from-bottom + 10px (usually 130px); active window 20px. Reload to confirm the location saved; if it reverts to Header, use Code Snippets → Header & Footer → Footer. If the site has its own launcher, hide `.lc_text-widget--bubble` and call `window.leadConnector.chatWidget.openWidget()` from it.
+9. **Test:** desktop and 390px wide. Check:
+   - one loader on the page and the right widget ID
+   - the bubble sits above WhatsApp
+   - the hotel-specific answer comes from the right bot
+   - only this hotel's workflow ran, with one email from the hotel's sender
+10. **Tidy:** a human deletes the test contact. Update this file and the status page (https://claude.ai/artifact/1Gov8jHewZ9uGWfdCBa1ah).
+
+---
+
+## Nine-hotel portfolio map (internal: agents must never recite it)
+
+### Scotland
+- **Angus / East Coast** (Montrose, Arbroath, Lunan Bay)
+  - Park Hotel Montrose, 61 John Street, Montrose DD10 8RJ
+  - The George Hotel Montrose, 22 George Street, Montrose DD10 8EW
+- **Aberdeenshire / Moray Coast** (Portsoy, Banff, Cullen)
+  - The Station Hotel Portsoy, 22 Seafield Street, Portsoy AB45 2QT
+- **Scottish Borders** (Selkirk, Melrose, Jedburgh)
+  - The County Hotel Selkirk, 3-5 High Street, Selkirk TD7 4BZ
+
+### North East England
+- **Northumberland** (Otterburn, Kielder, Hadrian's Wall)
+  - The Coach House Otterburn, Otterburn Hall Estate, Otterburn NE19 1HE
+- **Northumberland Coast / Berwick-upon-Tweed**
+  - Homesly Guest Rooms Berwick, Berwick-upon-Tweed TD15
+
+### North Yorkshire
+- **Yorkshire Dales / Bedale / Northallerton**
+  - The Woodman Inn Burneston, Burneston, Bedale DL8 2HX
+
+### South West England
+- **Gloucestershire / Cotswolds**
+  - Central Hotel Gloucester, 14-18 Clarence Street, Gloucester GL1 1EA
+
+### Wales
+- **Powys / Mid Wales / Llandrindod Wells**
+  - The Hampton Hotel, Temple Street, Llandrindod Wells LD1 5HF
+
+---
+
+## Sending domains → sub-account
+
+### Homesly Hotels
+| Domain | Dedicated Header name | Warmup |
+|---|---|---|
+| bookings.homeslystays.com (default) | Homeslystays guest Rooms | Stage 1, 3/1000 |
+| bookings.centralhotel.uk | Central Hotel Gloucester | Stage 1, 4/1000 |
+| bookings.coachhouseotterburn.co.uk | The Coach House Otterburn | Stage 1, 2/1000 |
+| bookings.thehamptonhotel.co.uk | (The Hampton Hotel) | Stage 1 |
+
+### Homesly Stays Ltd
+| Domain | Dedicated Header name |
+|---|---|
+| bookings.theparkhotelmontrose.co.uk | The Park Hotel Montrose |
+| bookings.woodmaninnpub.com | The Woodman Inn Burneston |
+| mail.thegeorge-montrose.co.uk | George Hotel Montrose |
+| bookings.countyselkirk.com | The County Hotel Selkirk |
+| bookings.stationhotelportsoy.co.uk | The Station Hotel Portsoy |
+| mail.homeslystays.com | (parent domain fallback) |
+| mg.centralhotel.uk | (secondary) |
+
+Hotel email workflows must run in the sub-account that holds that hotel's sending domain.
+
+---
+
+## Pending items & owners (as of 30 Oct 2026)
+
+### Immediate
+| # | Item | Owner |
+|---|---|---|
+| 1 | Rotate API keys (GHL + 4 Cloudbeds) | ✅ Mubashir (done 29/30 Oct) |
+| 2 | Hampton Hotel KB content doc | ⏳ Hrithik |
+| 3 | County Hotel Selkirk KB content doc | ⏳ Hrithik |
+| 4 | Brief Vamshi to extend Cloudbeds sync (Berwick + Central + Hampton → write to Homesly Hotels; add duplicate Coach House write to Homesly Hotels) | ⏳ Mubashir |
+| 5 | Share per-hotel website URL list for widget deployment | ⏳ Mubashir |
+| 6 | Sign off on per-hotel agent names | ⏳ Mubashir |
+
+### Build queue (approved, not started)
+| # | Item | Blocked on |
+|---|---|---|
+| 7 | 7 per-hotel dedicated agents (all except Hampton, County) | Naming sign-off |
+| 8 | Welcome email workflow: Central Hotel Gloucester | — |
+| 9 | Welcome email workflow: Coach House Otterburn | Item 4 (sync write-to-HUB) |
+| 10 | Welcome email workflow: Hampton Hotel | Item 2 (KB) |
+| 11 | Welcome email workflows: Woodman, County, Station, Park, George (Homesly Stays Ltd) | Item 3 (County KB) |
+| 12 | KB build for Hampton + County | Items 2 and 3 |
+| 13 | Abandoned booking follow-up workflow (48h wait) | — |
+| 14 | Post-stay review request workflow (24h after `checked_out`) | — |
+| 15 | Opportunity pipeline + monetaryValue automation (bookings lifecycle) | Replicate "Guest enquiries" pipeline in Homesly Hotels |
+| 16 | Per-hotel chat widgets deployed on each hotel website | ✅ Done 3 Nov 2026 for Station, Woodman, Park, George, Central, Coach House + homeslystays.com (see "Chat widget deployment"). Hampton/County/Berwick pending |
+| 17 | `check_availability` custom webhook action | Vamshi endpoint |
+| 18 | Fix Berwick KB check-out time typo (10 PM → 10 AM) | Hotel confirmation |
+
+### Optional / later
+| # | Item |
+|---|---|
+| 19 | Popup Maker "OCTOBER 25% OFF" homepage overlay still covering the hero on homeslystays.com |
+| 20 | Clean up "Homeslystays guest Rooms" Dedicated Header typo (lowercase g) |
+
+---
+
+## Tech notes & gotchas (hard-won)
+
+1. **GHL Dedicated Header override:** A workflow email action's FROM name/email gets overridden by GHL's dedicated header for the sender domain, but ONLY IF Settings → Sender domain is set to "All domains". Fix: always explicitly select the specific sending domain in each workflow's Settings tab.
+
+2. **Snapshot copying is structural only:** KB file uploads do NOT transfer with a snapshot. Agents clone, but their attached KBs are empty. All Oct 29 clones needed re-uploading.
+
+3. **"All domains" fallback behaviour:** With "All domains" selected, GHL falls back to the alphabetically-first warmed domain. That caused the Berwick → Hampton bug: a Berwick welcome email went out as "The Hampton Hotel <noreply@bookings.thehamptonhotel.co.uk>".
+
+4. **Marketing emails via API:** NEVER send marketing emails through `POST /conversations/messages`. It ignores `emailFrom` and sends from the default domain (currently George's `mail.thegeorge-montrose.co.uk`). Use GHL campaigns, which honour `mail.homeslystays.com`.
+
+5. **GHL 403 without User-Agent:** Cloudflare returns 403 to API scripts that don't send a browser User-Agent, even with a valid token. Always send `Mozilla/5.0 (Macintosh) Chrome/130`.
+
+6. **Agency vs sub-account tokens:** Tokens made at the agency level can't read contacts, tags or workflows. Create tokens inside the sub-account.
+
+7. **Duplicate phone contact creation fails** with *"This location does not allow duplicated contacts"*. Retry without the phone field. ~900 guests exist as the same person under two emails.
+
+8. **Cloudbeds error shape guard:** Errors come back as JSON without a `data` key. Check for `success: true` AND the presence of `data` before treating a response as empty.
+
+9. **Cloudbeds `modifiedFrom`/`modifiedTo`:** These use UK local time, NOT UTC. Run scripts with `TZ=Europe/London`.
+
+10. **Cloudbeds OTA emails:** ~84% of guest emails are Booking.com/Expedia/Airbnb forwarding addresses. Never treat them as mailable; store them with DND blocked.
+
+11. **Browser automation stall:** When typing a very long prompt into the GHL agent instructions textarea, the CDP `type` call sometimes times out with "renderer may be frozen", but the content did get in. Always re-screenshot before concluding it failed.
+
+12. **AI Concierge trigger instructions:** When multiple KBs attach via one trigger, the "Instructions (Optional)" field accepts a routing rule telling the agent how to choose between them. Agents can also "autonomously decide" without instructions, but explicit routing instructions are safer.
