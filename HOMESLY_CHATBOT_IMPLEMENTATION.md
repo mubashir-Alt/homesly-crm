@@ -1,7 +1,7 @@
 # Homesly Chatbot Implementation
 
 Per-hotel website chat for the Homesly Stays group in GoHighLevel (GHL).
-Status as of **4 Nov 2026**. Operator: Mubashir Ahmed (support@homeslystays.com).
+Status as of **10 Nov 2026**. Operator: Mubashir Ahmed (support@homeslystays.com).
 Team status page: https://claude.ai/artifact/1Gov8jHewZ9uGWfdCBa1ah (private until shared).
 
 > This document holds no API keys, tokens, passwords, Wi-Fi details or door/key-safe codes. Keep it that way.
@@ -14,7 +14,8 @@ Team status page: https://claude.ai/artifact/1Gov8jHewZ9uGWfdCBa1ah (private unt
 - Each hotel site has its **own Live chat widget**, answered on Auto-Pilot by **that hotel's own concierge**, which uses only that hotel's knowledge base.
 - A guest's first chat triggers **one notification email** to support@homeslystays.com, sent from **that hotel's own address**. Repeat chats within 24 hours are suppressed.
 - All seven sites passed a desktop test and a phone-width (390px) test: bubble above WhatsApp, chat opens, correct hotel answers.
-- **Not covered yet:** County (no KB), Hampton (no KB), Berwick (concierge switched off).
+- **Not covered yet:** County (no KB) and Hampton (no KB).
+- **Berwick (decided 10 Nov, Option A):** Berwick guests use homeslystays.com, which the shared Homesly Hotels concierge answers. The dedicated Berwick concierge stays Off.
 - **SMS is not connected in either sub-account.** The shared concierges cover Facebook and Instagram only, as configured. Email was deliberately left off.
 
 ---
@@ -41,7 +42,7 @@ Rule: a hotel's widget, concierge and notification workflow live in the sub-acco
 | 5 | The County Hotel, Selkirk | Stays Ltd | — | ⏳ Not deployed | none yet (waiting on County KB) | — |
 | 6 | Central Hotel, Gloucester | Homesly Hotels | centralhotel.uk | ✅ Live | Central Hotel Gloucester Concierge `4AhoUB3kFQUbYb1JJHDJ` | `6ae8c1a2e1c22f053e09727f` |
 | 7 | The Coach House, Otterburn | Homesly Hotels | coachhouseotterburn.co.uk | ✅ Live | Coach House Otterburn Concierge `PJeiIUZeTbRZqhTCyfWf` | `6ae99c57395ef6b4892784c6` |
-| 8 | Homesly Guest Rooms, Berwick | Homesly Hotels | (served by homeslystays.com) | ⏸ Agent off | Berwick Concierge `32Wkg2MakTnA1VNf0mX0`, **Off** | — |
+| 8 | Homesly Guest Rooms, Berwick | Homesly Hotels | (served by homeslystays.com) | ✅ Covered by the shared concierge on homeslystays.com (Option A, 10 Nov); own agent Off | Berwick Concierge `32Wkg2MakTnA1VNf0mX0`, **Off** | — |
 | 9 | The Hampton Hotel, Llandrindod Wells | Homesly Hotels | — | ⏳ Not deployed | none yet (waiting on Hampton KB) | — |
 | — | homeslystays.com (group site) | Homesly Hotels | homeslystays.com | ✅ Live | Homesly Hotels AI Concierge (shared) `uNRNlv4oAycvcNAsQOvj` | `6ae89ac824d3703ff0e12b91` |
 
@@ -62,7 +63,7 @@ All active agents run **GPT 4.1** on **Auto-Pilot**.
 | Central Hotel Gloucester Concierge | `4AhoUB3kFQUbYb1JJHDJ` | Homesly Hotels | Auto-Pilot | Live chat: Central widget only |
 | Coach House Otterburn Concierge | `PJeiIUZeTbRZqhTCyfWf` | Homesly Hotels | Auto-Pilot | Live chat: Coach House widget only |
 | Homesly Hotels AI Concierge (shared) | `uNRNlv4oAycvcNAsQOvj` | Homesly Hotels | Auto-Pilot | Facebook, Instagram; Live chat on the homeslystays.com widget only. **SMS not connected.** Email off |
-| Berwick Concierge | `32Wkg2MakTnA1VNf0mX0` | Homesly Hotels | Off | none |
+| Berwick Concierge | `32Wkg2MakTnA1VNf0mX0` | Homesly Hotels | Off (by decision, Option A) | none |
 | Homesly Hotels Booking Assistant (old) | `EXMyNXYc11xWdhA7lqMk` | Homesly Hotels | Off | none |
 
 Every hotel concierge prompt follows the same structure:
@@ -84,7 +85,7 @@ All hotel widgets are **Live chat** type. Only Live chat widgets can be selected
 | Woodman | `6ae7ae5e03d93fc5216a6d5c` | #084A34 / #BF943A, gold leaf & acorn | WPCode Header & Footer → Footer (snippet #5408 inactive) |
 | Park | `6ae7b510efad0ef7c0d30013` | #1B2A5C / #C9A54C, building crest | WPCode snippet #2138 |
 | George | `6ae8893f4a1ccfe789be9c30` | #333333 / #890B1A, THG monogram | WPCode snippet #923 |
-| homeslystays.com | `6ae89ac824d3703ff0e12b91` | #4C1B6B, Homesly logo | WPCode snippet #1110. Old All-in-one widget `6ae25bedaf8e5d4271a08734` unassigned but kept |
+| homeslystays.com | `6ae89ac824d3703ff0e12b91` | #4C1B6B, Homesly logo | WPCode snippet #1110. Old All-in-one widget `6ae25bedaf8e5d4271a08734` unassigned but kept. Title "Homesly Stays Concierge" and Homesly welcome intro set 10 Nov |
 | Central | `6ae8c1a2e1c22f053e09727f` | #113D48 / #1CA8CB, building on white | WPCode snippet #518 |
 | Coach House | `6ae99c57395ef6b4892784c6` | #4E7F86 / #9BBDC4, stag head on white | WPCode Header & Footer → Footer (snippet #5516 inactive). GHL bubble hidden; the site's own launcher "Chat via Live Chat" opens it. WhatsApp option kept |
 
@@ -161,13 +162,16 @@ Retired, now set to Draft:
 
 | Item | What's needed | Owner |
 |---|---|---|
-| Berwick | Decide whether to switch on the Berwick concierge and give it a widget | Mubashir |
+| ~~Berwick~~ ✅ Done 10 Nov | **Decided: Option A.** The shared concierge stays on homeslystays.com and covers Berwick; the Berwick concierge stays Off | Mubashir |
+| Berwick check-out time | KB says 10:00 PM. Confirm 10:00 AM with the hotel, then correct the KB file (handover #18) | Mubashir → hotel |
 | SMS | **Not connected in either sub-account.** Decide whether to buy or connect an LC phone number per sub-account, then add the SMS channel to the shared concierges | Mubashir (decision) |
 | Facebook / Instagram in Homesly Hotels | Confirm which pages are connected to the shared concierge `uNRNlv4oAycvcNAsQOvj` | to confirm |
-| George check-out time | Add to the George KB (bot couldn't answer) | to confirm |
+| ~~George check-out time~~ ✅ Done 10 Nov | FAQ "Check-out time is 11:00 AM." added to the George KB; tested in the concierge preview | — |
 | Central family rooms | Add to the Central KB (bot couldn't answer) | to confirm |
 | Coach House restaurant wording | The bot says "no full restaurant", but the site is branded "Hotel & Restaurant". Confirm, then fix the KB or the site | to confirm |
-| homeslystays.com widget title | Replace GHL's default title and intro ("Have a question?" / "Just leave your details…") with a Homesly greeting | to confirm |
+| ~~homeslystays.com widget title~~ ✅ Done 10 Nov | Title "Homesly Stays Concierge" and the new intro saved; checked on the live site | — |
+| George festive questions | KB gap asked 17 times (festive hours, Christmas Day dinner, holiday menus); add answers before December | to confirm |
+| Second George KB in Homesly Hotels | A "The George Hotel Montrose" KB appeared there on 9 Nov. The George concierge uses the Stays Ltd KB, not this one. Confirm its purpose or delete it | Mubashir |
 | Real-phone check | Mobile was tested at 390px width in desktop Chrome; check once on an actual phone | to confirm |
 | Test contacts | Delete the "Guest Visitor" test contacts created during setup (listed in the 3 Nov session). This is a permanent delete, so a person does it | Mubashir |
 | Opportunities pipeline for leads | Handover #15: replicate the "Guest enquiries" pipeline in Homesly Hotels, plus the monetaryValue automation | to confirm |
@@ -224,3 +228,15 @@ Retired, now set to Draft:
 - Every workflow's Settings must name the sender domain explicitly (see CLAUDE.md tech notes 1 and 3).
 - Never put API keys, tokens, Cloudbeds keys, passwords, Wi-Fi details or door codes in this repo, chat or agent prompts.
 - Permanent deletes (contacts, conversations) are done by a person, not by automation.
+
+---
+
+## Changes 10 Nov 2026
+
+- **George KB** (Homesly Stays Ltd): added the FAQ "What time is check-out?" → "Check-out time is 11:00 AM." In the George concierge's preview chat, it now answers 11:00 AM.
+- **homeslystays.com widget** `6ae89ac8…`:
+  - title changed to "Homesly Stays Concierge"
+  - intro changed to "Welcome to Homesly Stays - nine characterful hotels and inns across Scotland, England and Wales. Tell us where you're heading and we'll help you find the perfect stay."
+  - checked on the live site
+- **Berwick KB** (Homesly Hotels): checked only, not changed. The file still reads "10:00 PM as supplied; staff must verify before advising guests".
+- **Berwick decision: Option A.** The shared concierge stays on homeslystays.com and the Berwick concierge stays Off.
