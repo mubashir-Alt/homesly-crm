@@ -66,7 +66,7 @@ All active agents: GPT 4.1, Auto-Pilot. Every hotel widget is **Live chat** type
 | Central family rooms | Add to Central KB | to confirm |
 | Coach House restaurant wording | Bot says "no full restaurant", but the site says "Hotel & Restaurant"; confirm, then fix the KB or the site | to confirm |
 | ~~homeslystays.com widget title~~ ✅ 10 Nov | Title "Homesly Stays Concierge" plus the new intro saved on `6ae89ac8…`; checked live | — |
-| George festive questions | KB gap asked 17 times (festive hours, Christmas Day dinner, holiday menus) | to confirm |
+| George festive questions | Holding FAQ added 10 Nov (via the KB gap "Add answer"); replace it with real festive hours, menus and prices once confirmed. Park may need the same | to confirm |
 | Second George KB in Homesly Hotels | "The George Hotel Montrose" KB created there 9 Nov; not used by the George concierge. Confirm its purpose or delete it | Mubashir |
 | Real-phone check | Mobile was tested at 390px in desktop Chrome only | to confirm |
 | SMS | Not connected in either sub-account; decide whether to connect an LC phone number, then add the SMS channel to the shared concierges | Mubashir (decision) |

@@ -170,7 +170,7 @@ Retired, now set to Draft:
 | Central family rooms | Add to the Central KB (bot couldn't answer) | to confirm |
 | Coach House restaurant wording | The bot says "no full restaurant", but the site is branded "Hotel & Restaurant". Confirm, then fix the KB or the site | to confirm |
 | ~~homeslystays.com widget title~~ ✅ Done 10 Nov | Title "Homesly Stays Concierge" and the new intro saved; checked on the live site | — |
-| George festive questions | KB gap asked 17 times (festive hours, Christmas Day dinner, holiday menus); add answers before December | to confirm |
+| George festive questions | Holding FAQ added 10 Nov ("being finalised; please contact the hotel"), which fills the 17-ask KB gap. Replace it with real festive hours, Christmas Day dinner, menus and booking terms once confirmed. Park may need the same | to confirm |
 | Second George KB in Homesly Hotels | A "The George Hotel Montrose" KB appeared there on 9 Nov. The George concierge uses the Stays Ltd KB, not this one. Confirm its purpose or delete it | Mubashir |
 | Real-phone check | Mobile was tested at 390px width in desktop Chrome; check once on an actual phone | to confirm |
 | Test contacts | Delete the "Guest Visitor" test contacts created during setup (listed in the 3 Nov session). This is a permanent delete, so a person does it | Mubashir |
