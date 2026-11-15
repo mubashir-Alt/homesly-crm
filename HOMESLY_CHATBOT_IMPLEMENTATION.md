@@ -1,7 +1,7 @@
 # Homesly Chatbot Implementation
 
 Per-hotel website chat for the Homesly Stays group in GoHighLevel (GHL).
-Status as of **10 Nov 2026**. Operator: Mubashir Ahmed (support@homeslystays.com).
+Status as of **16 Nov 2026**. Operator: Mubashir Ahmed (support@homeslystays.com).
 Team status page: https://claude.ai/artifact/1Gov8jHewZ9uGWfdCBa1ah (private until shared).
 
 > This document holds no API keys, tokens, passwords, Wi-Fi details or door/key-safe codes. Keep it that way.
@@ -14,7 +14,7 @@ Team status page: https://claude.ai/artifact/1Gov8jHewZ9uGWfdCBa1ah (private unt
 - Each hotel site has its **own Live chat widget**, answered on Auto-Pilot by **that hotel's own concierge**, which uses only that hotel's knowledge base.
 - A guest's first chat triggers **one notification email** to support@homeslystays.com, sent from **that hotel's own address**. Repeat chats within 24 hours are suppressed.
 - All seven sites passed a desktop test and a phone-width (390px) test: bubble above WhatsApp, chat opens, correct hotel answers.
-- **Not covered yet:** County (no KB) and Hampton (no KB).
+- **County and Hampton went live on 13 Nov** (bubble aligned like George on 15 Nov), so **9 websites are now live**. Their live-chat email alert still needs one real test chat each.
 - **Berwick (decided 10 Nov, Option A):** Berwick guests use homeslystays.com, which the shared Homesly Hotels concierge answers. The dedicated Berwick concierge stays Off.
 - **SMS is not connected in either sub-account.** The shared concierges cover Facebook and Instagram only, as configured. Email was deliberately left off.
 
@@ -39,11 +39,11 @@ Rule: a hotel's widget, concierge and notification workflow live in the sub-acco
 | 2 | The Woodman Inn, Burneston | Stays Ltd | thewoodmaninnburneston.com | ✅ Live | Woodman Inn Concierge `znX22TtRJunsnVc5vUta` | `6ae7ae5e03d93fc5216a6d5c` |
 | 3 | The Park Hotel, Montrose | Stays Ltd | theparkhotelmontrose.co.uk | ✅ Live | Park Hotel Montrose Concierge `mT8MBaGV6eAEDH64KQIe` | `6ae7b510efad0ef7c0d30013` |
 | 4 | The George Hotel, Montrose | Stays Ltd | thegeorgehotel.uk | ✅ Live | George Hotel Montrose Concierge `x1XegJ2TZSERXnUAgnHh` | `6ae8893f4a1ccfe789be9c30` |
-| 5 | The County Hotel, Selkirk | Stays Ltd | — | ⏳ Not deployed | none yet (waiting on County KB) | — |
+| 5 | The County Hotel, Selkirk | Stays Ltd | countyselkirk.com | ✅ Live 13 Nov | County Hotel Selkirk Concierge | `6af71067bb88e6f2bb3273bc` |
 | 6 | Central Hotel, Gloucester | Homesly Hotels | centralhotel.uk | ✅ Live | Central Hotel Gloucester Concierge `4AhoUB3kFQUbYb1JJHDJ` | `6ae8c1a2e1c22f053e09727f` |
 | 7 | The Coach House, Otterburn | Homesly Hotels | coachhouseotterburn.co.uk | ✅ Live | Coach House Otterburn Concierge `PJeiIUZeTbRZqhTCyfWf` | `6ae99c57395ef6b4892784c6` |
 | 8 | Homesly Guest Rooms, Berwick | Homesly Hotels | (served by homeslystays.com) | ✅ Covered by the shared concierge on homeslystays.com (Option A, 10 Nov); own agent Off | Berwick Concierge `32Wkg2MakTnA1VNf0mX0`, **Off** | — |
-| 9 | The Hampton Hotel, Llandrindod Wells | Homesly Hotels | — | ⏳ Not deployed | none yet (waiting on Hampton KB) | — |
+| 9 | The Hampton Hotel, Llandrindod Wells | Homesly Hotels | thehamptonhotel.co.uk | ✅ Live 13 Nov | Hampton Hotel Llandrindod Wells Concierge | `6af73a5ff31f8c02e67c3761` |
 | — | homeslystays.com (group site) | Homesly Hotels | homeslystays.com | ✅ Live | Homesly Hotels AI Concierge (shared) `uNRNlv4oAycvcNAsQOvj` | `6ae89ac824d3703ff0e12b91` |
 
 ---
@@ -163,20 +163,22 @@ Retired, now set to Draft:
 | Item | What's needed | Owner |
 |---|---|---|
 | ~~Berwick~~ ✅ Done 10 Nov | **Decided: Option A.** The shared concierge stays on homeslystays.com and covers Berwick; the Berwick concierge stays Off | Mubashir |
-| Berwick check-out time | KB says 10:00 PM. Confirm 10:00 AM with the hotel, then correct the KB file (handover #18) | Mubashir → hotel |
+| ~~Berwick check-out time~~ ✅ 16 Nov | Confirmed 11:00 AM; FAQ added and tested (top match). Still replace the uploaded .docx: it says 10:00 PM and contains the Wi-Fi password | Mubashir |
+| County & Hampton live-chat test | The widget's spam check blocked the automated test; send one real chat on each site and confirm the support@ email | Mubashir |
+| MASTER template cleanup | Generic concierge and generic chat-notification workflow exist; the snapshot's hotel-named agents and KBs still need removing, and a generic KB and widget building | Mubashir (approve) |
 | SMS | **Not connected in either sub-account.** Decide whether to buy or connect an LC phone number per sub-account, then add the SMS channel to the shared concierges | Mubashir (decision) |
 | Facebook / Instagram in Homesly Hotels | Confirm which pages are connected to the shared concierge `uNRNlv4oAycvcNAsQOvj` | to confirm |
 | ~~George check-out time~~ ✅ Done 10 Nov | FAQ "Check-out time is 11:00 AM." added to the George KB; tested in the concierge preview | — |
 | Central family rooms | Add to the Central KB (bot couldn't answer) | to confirm |
 | Coach House restaurant wording | The bot says "no full restaurant", but the site is branded "Hotel & Restaurant". Confirm, then fix the KB or the site | to confirm |
 | ~~homeslystays.com widget title~~ ✅ Done 10 Nov | Title "Homesly Stays Concierge" and the new intro saved; checked on the live site | — |
-| George festive questions | Holding FAQ added 10 Nov ("being finalised; please contact the hotel"), which fills the 17-ask KB gap. Replace it with real festive hours, Christmas Day dinner, menus and booking terms once confirmed. Park may need the same | to confirm |
+| George & Park festive questions | Holding FAQ added 10 Nov ("being finalised; please contact the hotel"), which fills the 17-ask KB gap. GHL saved the same FAQ into the **Park** KB too; the Park concierge preview gives the holding answer (checked 10 Nov). Replace it in both KBs with real festive hours, Christmas Day dinner, menus and booking terms once confirmed | to confirm |
+| Open KB gaps, Homesly Stays Ltd (checked 10 Nov, none answered) | • Woodman: "company VAT number for tax purposes" (asked 3×)<br>• Station: claiming commission for a group booking, and who to escalate to (3×)<br>• Berwick KB and Existing KB (same gap, 9×): property viewings, B&B pricing for 2 nights, opening hours, Berwick room prices, check-in on 25/26 Dec at the Woodman<br>Decide answers, or archive the gaps that shouldn't be answered (VAT, commission) | to confirm |
 | Second George KB in Homesly Hotels | A "The George Hotel Montrose" KB appeared there on 9 Nov. The George concierge uses the Stays Ltd KB, not this one. Confirm its purpose or delete it | Mubashir |
 | Real-phone check | Mobile was tested at 390px width in desktop Chrome; check once on an actual phone | to confirm |
 | Test contacts | Delete the "Guest Visitor" test contacts created during setup (listed in the 3 Nov session). This is a permanent delete, so a person does it | Mubashir |
 | Opportunities pipeline for leads | Handover #15: replicate the "Guest enquiries" pipeline in Homesly Hotels, plus the monetaryValue automation | to confirm |
 | Welcome email workflows | Handover #8–11:<br>• Central: ready<br>• Coach House: needs the Cloudbeds sync to write to Homesly Hotels<br>• Hampton: needs its KB<br>• Woodman, County, Station, Park, George: need the County KB | to confirm |
-| County & Hampton chat | Build a concierge and widget once their KB docs arrive (owner of the KB docs: Hrithik) | Hrithik → then build |
 
 ---
 
@@ -240,3 +242,5 @@ Retired, now set to Draft:
   - checked on the live site
 - **Berwick KB** (Homesly Hotels): checked only, not changed. The file still reads "10:00 PM as supplied; staff must verify before advising guests".
 - **Berwick decision: Option A.** The shared concierge stays on homeslystays.com and the Berwick concierge stays Off.
+- **Festive holding FAQ:** added to the George KB from the knowledge gap. GHL also saved it into the Park KB; the Park concierge preview gives the holding answer and offers to take contact details.
+- **Open KB gaps** in Homesly Stays Ltd checked (Woodman, Station, Berwick, Existing KB); none answered yet. See section 9.

@@ -90,10 +90,10 @@
     <h1>Hotel website chat rollout</h1>
     <p class="lede">Each hotel website now has its own chat window that answers as that hotel's concierge. When a guest starts a chat, the team gets one email at support@homeslystays.com, sent from that hotel's own address. A guest who chats again within 24 hours doesn't trigger another email.</p>
     <div class="summary">
-      <span><b>7 / 7</b> sites live</span>
+      <span><b>9</b> sites live</span>
       <span><b>7 / 7</b> passed the phone-size check</span>
       <span><b>7 / 7</b> notification workflows published</span>
-      <span><b>2</b> hotels not yet covered (County, Hampton)</span>
+      <span><b>+2</b> County and Hampton live since 13 Nov</span>
     </div>
   </header>
 
@@ -218,8 +218,8 @@
       <table>
         <thead><tr><th>Hotel or agent</th><th>Sub-account</th><th>Status</th><th>Waiting on</th></tr></thead>
         <tbody>
-          <tr><td>The County Hotel, Selkirk</td><td>Homesly Stays Ltd</td><td><span class="pill off">No dedicated agent</span></td><td>County knowledge base document</td></tr>
-          <tr><td>The Hampton Hotel, Llandrindod Wells</td><td>Homesly Hotels</td><td><span class="pill off">No dedicated agent</span></td><td>Hampton knowledge base document</td></tr>
+          <tr><td>The County Hotel, Selkirk</td><td>Homesly Stays Ltd</td><td><span class="pill ok">Live 13 Nov</span></td><td>On countyselkirk.com (widget 6af71067…). Send one real test chat to confirm the email alert</td></tr>
+          <tr><td>The Hampton Hotel, Llandrindod Wells</td><td>Homesly Hotels</td><td><span class="pill ok">Live 13 Nov</span></td><td>On thehamptonhotel.co.uk (widget 6af73a5f…). Send one real test chat to confirm the email alert</td></tr>
           <tr><td>Homesly Guest Rooms, Berwick</td><td>Homesly Hotels</td><td><span class="pill ok">Covered by homeslystays.com</span></td><td>Decided 10 Nov (Option A): the shared concierge on homeslystays.com answers for Berwick. The Berwick concierge stays off</td></tr>
           <tr><td>Homesly Stays Ltd AI Concierge (shared)</td><td>Homesly Stays Ltd</td><td><span class="pill ok">On · Auto-Pilot</span></td><td>Answers Facebook and Instagram, plus the "Homesly Stays Website Chat" widget. SMS not connected; email channel off</td></tr>
           <tr><td>Homesly Hotels AI Concierge (shared)</td><td>Homesly Hotels</td><td><span class="pill ok">On · Auto-Pilot</span></td><td>Answers Facebook, Instagram and the homeslystays.com chat. SMS not connected; email channel off</td></tr>
@@ -248,8 +248,10 @@
       <table>
         <thead><tr><th>Item</th><th>What's needed</th><th>Owner</th></tr></thead>
         <tbody>
-          <tr><td>Berwick check-out time</td><td>The knowledge base says 10:00 PM. Confirm 10:00 AM with the hotel, then correct it</td><td>Mubashir → hotel</td></tr>
-          <tr><td>George festive questions</td><td>A holding answer went live on 10 Nov. Replace it with the real festive hours, Christmas Day dinner, menus and booking terms once confirmed. Park may need the same</td><td><span class="pill off">To confirm</span></td></tr>
+          <tr><td>Berwick knowledge-base file</td><td>Check-out fixed to 11:00 AM with an FAQ on 16 Nov (tested). The uploaded file still says 10:00 PM and contains the Wi-Fi password: replace it with a cleaned copy</td><td>Mubashir</td></tr>
+          <tr><td>MASTER template cleanup</td><td>Generic concierge and notification workflow exist. Remove the snapshot's hotel-named agents and knowledge bases; build a generic knowledge base and widget</td><td>Mubashir (approve)</td></tr>
+          <tr><td>George and Park festive questions</td><td>A holding answer went live on 10 Nov in both the George and Park knowledge bases; the Park concierge gives it in testing. Replace it with the real festive hours, Christmas Day dinner, menus and booking terms once confirmed</td><td><span class="pill off">To confirm</span></td></tr>
+          <tr><td>Unanswered questions (Homesly Stays Ltd)</td><td>Woodman: company VAT number. Station: commission claims for group bookings. Berwick: viewings, 2-night B&amp;B price, opening hours, room prices, Christmas check-in. Answer them or archive the ones the bot shouldn't answer</td><td><span class="pill off">To confirm</span></td></tr>
           <tr><td>Second George knowledge base</td><td>A "The George Hotel Montrose" knowledge base appeared in Homesly Hotels on 9 Nov. The George concierge doesn't use it. Confirm its purpose or delete it</td><td>Mubashir</td></tr>
           <tr><td>Central family rooms</td><td>Add family-room details to the Central knowledge base</td><td><span class="pill off">To confirm</span></td></tr>
           <tr><td>Coach House restaurant wording</td><td>Confirm whether there is a restaurant, then correct the knowledge base or the site</td><td><span class="pill off">To confirm</span></td></tr>
@@ -257,7 +259,7 @@
           <tr><td>SMS</td><td>Not connected in either sub-account. Decide whether to connect a phone number, then add SMS to the shared concierges</td><td>Mubashir</td></tr>
           <tr><td>Homesly Hotels Facebook, Instagram</td><td>Confirm which Facebook and Instagram pages are connected to the Homesly Hotels shared concierge</td><td><span class="pill off">To confirm</span></td></tr>
           <tr><td>Opportunities pipeline for leads</td><td>Handover #15: replicate the "Guest enquiries" pipeline in Homesly Hotels and add the bookings value automation</td><td><span class="pill off">To confirm</span></td></tr>
-          <tr><td>Welcome email workflows</td><td>Handover #8–11: Central (ready), Coach House (needs the Cloudbeds sync to write to Homesly Hotels), Hampton (needs its knowledge base), Stays Ltd hotels (needs the County knowledge base)</td><td><span class="pill off">To confirm</span></td></tr>
+          <tr><td>Welcome email workflows</td><td>Handover #8–11: Central (ready), Coach House (needs the Cloudbeds sync to write to Homesly Hotels), Hampton and the Stays Ltd hotels (knowledge bases now in place, ready to build)</td><td><span class="pill off">To confirm</span></td></tr>
         </tbody>
       </table>
     </div>

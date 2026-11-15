@@ -39,7 +39,7 @@ All active agents: GPT 4.1, Auto-Pilot. Every hotel widget is **Live chat** type
 | George Hotel Montrose Concierge | `x1XegJ2TZSERXnUAgnHh` | Auto-Pilot | Live chat (own widget) | `6ae8893f4a1ccfe789be9c30` | thegeorgehotel.uk, WPCode #923 | George Hotel – Chat Notification (reception@mail.thegeorge-montrose.co.uk) |
 | Homesly Stays Ltd AI Concierge (shared) | `E22vnUM44PdBMgZ5Ij00` | Auto-Pilot | Facebook, Instagram; Live chat narrowed to "Homesly Stays Website Chat"; **SMS not connected**; Email off | — | — | old shared workflow `bfa0ee8d-…` = Draft |
 | Central Booking Assistant (old) | `C6xCNTIOxy7lPvNxeZSD` | Off | none | — | — | — |
-| County Hotel Selkirk | no dedicated agent | — | — | none | — | waiting on County KB |
+| County Hotel Selkirk Concierge | (built 13 Nov) | Auto-Pilot | Live chat (own widget) | `6af71067bb88e6f2bb3273bc` | countyselkirk.com, WPCode site-wide footer + George-style bubble offset (live, checked 16 Nov) | County – Chat Notification (bookings.countyselkirk.com), Published |
 
 ### Homesly Hotels
 | Agent | ID | Mode | Channels | Widget | Website / install | Notification workflow (sender) |
@@ -49,7 +49,9 @@ All active agents: GPT 4.1, Auto-Pilot. Every hotel widget is **Live chat** type
 | Coach House Otterburn Concierge | `PJeiIUZeTbRZqhTCyfWf` | Auto-Pilot | Live chat (own widget) | `6ae99c57395ef6b4892784c6` | coachhouseotterburn.co.uk, WPCode Header & Footer → Footer (snippet #5516 inactive). GHL bubble hidden; the site's own launcher (#hm-chat) "Chat via Live Chat" opens it. Old chat.homeslygroup.co.uk bot unlinked 3 Nov (launcher `WEBCHAT_IFRAME_URL = ""`); WhatsApp option kept | Coach House – Chat Notification `20acb890-…` (reception@bookings.coachhouseotterburn.co.uk) |
 | Berwick Concierge | `32Wkg2MakTnA1VNf0mX0` | Off (decided 10 Nov, Option A: Berwick is covered by the shared concierge on homeslystays.com) | none | none | — | — |
 | Homesly Hotels Booking Assistant (old) | `EXMyNXYc11xWdhA7lqMk` | Off | none | — | — | — |
-| Hampton Hotel | no dedicated agent | — | — | none | — | waiting on Hampton KB |
+| Hampton Hotel Llandrindod Wells Concierge | (built 13 Nov) | Auto-Pilot | Live chat (own widget) | `6af73a5ff31f8c02e67c3761` | thehamptonhotel.co.uk, WPCode site-wide footer + George-style bubble offset (live, checked 16 Nov) | Hampton – Chat Notification (bookings.thehamptonhotel.co.uk), Published |
+
+Note: the 11 Nov session first built Hampton, Central and Coach House copies in Stays Ltd as well; those Stays Ltd copies are unused (tidy-up item).
 
 **Install snippet pattern:** GHL loader script + a Shadow DOM `<style>` injected into `chat-widget` that lifts `.lc_text-widget--bubble` above the site's WhatsApp button (WhatsApp height + 70px) and drops it to 20px when `.lc_text-widget--active`. Coach House instead hides the bubble and calls `window.leadConnector.chatWidget.openWidget()`.
 
@@ -61,12 +63,15 @@ All active agents: GPT 4.1, Auto-Pilot. Every hotel widget is **Live chat** type
 | Item | Needed | Owner |
 |---|---|---|
 | ~~Berwick~~ ✅ 10 Nov | Decided Option A: the shared concierge stays on homeslystays.com and the Berwick concierge stays Off | Mubashir |
-| Berwick check-out time | KB says 10:00 PM; confirm 10:00 AM with the hotel, then correct the KB (handover #18) | Mubashir → hotel |
+| ~~Berwick check-out time~~ ✅ 16 Nov | Confirmed 11:00 AM. FAQ added to the Berwick KB; test retrieval returns it as the top strong match. The uploaded .docx still says "10:00 PM" and contains the Wi-Fi password: replace the file with a cleaned version | Mubashir |
+| Live chat test on County + Hampton | Widget spam check blocked the automated test; send one real chat on each site and confirm the support@ email arrives | Mubashir |
+| MASTER template (`YNNWf2vi4ed2xtRsWFDd`) | Has generic "[AI] Hotel concierge - generic (MASTER template)" agent (Off) and generic "Website Chat Bot Notification" workflow (Published). Still holds snapshot copies of 10 hotel-named agents and 12 hotel KBs (quota 13/15); generic KB template and generic widget not yet built | Mubashir (approve cleanup) |
 | ~~George check-out time~~ ✅ 10 Nov | FAQ "Check-out time is 11:00 AM." added to the George KB (Stays Ltd); tested | — |
 | Central family rooms | Add to Central KB | to confirm |
 | Coach House restaurant wording | Bot says "no full restaurant", but the site says "Hotel & Restaurant"; confirm, then fix the KB or the site | to confirm |
 | ~~homeslystays.com widget title~~ ✅ 10 Nov | Title "Homesly Stays Concierge" plus the new intro saved on `6ae89ac8…`; checked live | — |
-| George festive questions | Holding FAQ added 10 Nov (via the KB gap "Add answer"); replace it with real festive hours, menus and prices once confirmed. Park may need the same | to confirm |
+| George & Park festive questions | Holding FAQ added 10 Nov (via the KB gap "Add answer"); GHL saved it into both the George and Park KBs, and the Park preview gives the holding answer. Replace it in both with real festive hours, menus and prices once confirmed | to confirm |
+| Open KB gaps, Stays Ltd (10 Nov) | Woodman: company VAT number (3×). Station: group-booking commission claims (3×). Berwick + Existing KB (shared gap, 9×): viewings, 2-night B&B price, opening hours, Berwick room prices, Woodman check-in 25/26 Dec. Answer or archive | to confirm |
 | Second George KB in Homesly Hotels | "The George Hotel Montrose" KB created there 9 Nov; not used by the George concierge. Confirm its purpose or delete it | Mubashir |
 | Real-phone check | Mobile was tested at 390px in desktop Chrome only | to confirm |
 | SMS | Not connected in either sub-account; decide whether to connect an LC phone number, then add the SMS channel to the shared concierges | Mubashir (decision) |
@@ -180,9 +185,9 @@ Hotel email workflows must run in the sub-account that holds that hotel's sendin
 | 13 | Abandoned booking follow-up workflow (48h wait) | — |
 | 14 | Post-stay review request workflow (24h after `checked_out`) | — |
 | 15 | Opportunity pipeline + monetaryValue automation (bookings lifecycle) | Replicate "Guest enquiries" pipeline in Homesly Hotels |
-| 16 | Per-hotel chat widgets deployed on each hotel website | ✅ Done 3 Nov 2026 for Station, Woodman, Park, George, Central, Coach House + homeslystays.com (see "Chat widget deployment"). Hampton/County pending. Berwick: covered by homeslystays.com (Option A, 10 Nov) |
+| 16 | Per-hotel chat widgets deployed on each hotel website | ✅ Done 3 Nov 2026 for Station, Woodman, Park, George, Central, Coach House + homeslystays.com (see "Chat widget deployment"). County + Hampton done 13 Nov (aligned 15 Nov). Berwick: covered by homeslystays.com (Option A, 10 Nov) |
 | 17 | `check_availability` custom webhook action | Vamshi endpoint |
-| 18 | Fix Berwick KB check-out time typo (10 PM → 10 AM). Checked 10 Nov: the KB file still reads "10:00 PM as supplied; staff must verify" | Hotel confirmation |
+| 18 | ✅ 16 Nov: Berwick check-out confirmed 11:00 AM; FAQ added (overrides the file's "10:00 PM") | — |
 
 ### Optional / later
 | # | Item |
