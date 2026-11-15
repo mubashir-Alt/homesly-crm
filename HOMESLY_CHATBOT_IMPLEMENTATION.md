@@ -165,7 +165,7 @@ Retired, now set to Draft:
 | ~~Berwick~~ ✅ Done 10 Nov | **Decided: Option A.** The shared concierge stays on homeslystays.com and covers Berwick; the Berwick concierge stays Off | Mubashir |
 | ~~Berwick check-out time~~ ✅ 16 Nov | Confirmed 11:00 AM; FAQ added and tested (top match). Still replace the uploaded .docx: it says 10:00 PM and contains the Wi-Fi password | Mubashir |
 | County & Hampton live-chat test | The widget's spam check blocked the automated test; send one real chat on each site and confirm the support@ email | Mubashir |
-| MASTER template cleanup | Done 16 Nov for agents and KBs: only "Hotel Concierge - MASTER Template" plus "[TEMPLATE] Hotel Knowledge Base" remain. Still to decide: the 9 hotel/brand-named chat widgets (replace with one neutral widget) and 2 "[Admin] ZZ" test workflows | Mubashir (approve) |
+| MASTER template cleanup | Done 16 Nov for agents and KBs: only "Hotel Concierge - MASTER Template" plus "[TEMPLATE] Hotel Knowledge Base" remain. The 9 hotel/brand widgets and 2 test workflows were also deleted; one neutral widget "Hotel Chat - Template" is connected to the template concierge. Remaining check: point the "Website Chat Bot Notification" trigger at the new widget | Mubashir |
 | SMS | **Not connected in either sub-account.** Decide whether to buy or connect an LC phone number per sub-account, then add the SMS channel to the shared concierges | Mubashir (decision) |
 | Facebook / Instagram in Homesly Hotels | Confirm which pages are connected to the shared concierge `uNRNlv4oAycvcNAsQOvj` | to confirm |
 | ~~George check-out time~~ ✅ Done 10 Nov | FAQ "Check-out time is 11:00 AM." added to the George KB; tested in the concierge preview | — |
