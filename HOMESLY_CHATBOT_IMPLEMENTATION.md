@@ -169,12 +169,12 @@ Retired, now set to Draft:
 | SMS | **Not connected in either sub-account.** Decide whether to buy or connect an LC phone number per sub-account, then add the SMS channel to the shared concierges | Mubashir (decision) |
 | Facebook / Instagram in Homesly Hotels | Confirm which pages are connected to the shared concierge `uNRNlv4oAycvcNAsQOvj` | to confirm |
 | ~~George check-out time~~ ✅ Done 10 Nov | FAQ "Check-out time is 11:00 AM." added to the George KB; tested in the concierge preview | — |
-| Central family rooms | Add to the Central KB (bot couldn't answer) | to confirm |
-| Coach House restaurant wording | The bot says "no full restaurant", but the site is branded "Hotel & Restaurant". Confirm, then fix the KB or the site | to confirm |
+| Central family rooms | Details not available yet | Mubashir |
+| ~~Coach House restaurant~~ ✅ 16 Nov | Restaurant hours, bar hours, breakfast and booking number added to the KB from the website; the bot now answers correctly | — |
 | ~~homeslystays.com widget title~~ ✅ Done 10 Nov | Title "Homesly Stays Concierge" and the new intro saved; checked on the live site | — |
 | George & Park festive questions | Holding FAQ added 10 Nov ("being finalised; please contact the hotel"), which fills the 17-ask KB gap. GHL saved the same FAQ into the **Park** KB too; the Park concierge preview gives the holding answer (checked 10 Nov). Replace it in both KBs with real festive hours, Christmas Day dinner, menus and booking terms once confirmed | to confirm |
-| Open KB gaps, Homesly Stays Ltd (checked 10 Nov, none answered) | • Woodman: "company VAT number for tax purposes" (asked 3×)<br>• Station: claiming commission for a group booking, and who to escalate to (3×)<br>• Berwick KB and Existing KB (same gap, 9×): property viewings, B&B pricing for 2 nights, opening hours, Berwick room prices, check-in on 25/26 Dec at the Woodman<br>Decide answers, or archive the gaps that shouldn't be answered (VAT, commission) | to confirm |
-| Second George KB in Homesly Hotels | A "The George Hotel Montrose" KB appeared there on 9 Nov. The George concierge uses the Stays Ltd KB, not this one. Confirm its purpose or delete it | Mubashir |
+| ~~Open KB gaps, Homesly Stays Ltd~~ ✅ 16 Nov | Archived (Woodman VAT, Station commission, Berwick/Existing shared gap) | — |
+| ~~Second George KB in Homesly Hotels~~ ✅ 16 Nov | Deleted; no agent used it | — |
 | Real-phone check | Mobile was tested at 390px width in desktop Chrome; check once on an actual phone | to confirm |
 | Test contacts | Delete the "Guest Visitor" test contacts created during setup (listed in the 3 Nov session). This is a permanent delete, so a person does it | Mubashir |
 | Opportunities pipeline for leads | Handover #15: replicate the "Guest enquiries" pipeline in Homesly Hotels, plus the monetaryValue automation | to confirm |
