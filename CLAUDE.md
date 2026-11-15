@@ -75,7 +75,7 @@ Note: the 11 Nov session first built Hampton, Central and Coach House copies in 
 | ~~Second George KB in Homesly Hotels~~ ✅ 16 Nov | Deleted (not used by any Homesly Hotels agent; shared concierge triggers checked first) | — |
 | Real-phone check | Mobile tested at 390px in desktop Chrome only. Mubashir mentioned real phone numbers exist for George, Park and Berwick: clarify whether this item means testing on a phone or connecting those numbers | Mubashir |
 | Homesly Hotels Facebook / Instagram | Mubashir to check which pages are connected | Mubashir |
-| Opportunities pipeline (handover #15) | "Guest enquiries" pipeline (Stays Ltd, 8 stages: New reply, Interested, Price requested, Booking link sent, Call requested, With CSE, Booked, …) can be copied with Pipelines → ⋮ → Copy to sub-accounts → Homesly Hotels | Mubashir / Claude |
+| Opportunities pipeline (handover #15) | ✅ 16 Nov: "Guest enquiries" (8 stages) copied from Stays Ltd to Homesly Hotels via Pipelines → ⋮ → Copy to sub-accounts. GHL copies stages only: the automations that create/move opportunities and the bookings monetaryValue automation still need building in Homesly Hotels | Claude (next) |
 | SMS | Not connected in either sub-account; decide whether to connect an LC phone number, then add the SMS channel to the shared concierges | Mubashir (decision) |
 | Homesly Hotels Facebook / Instagram | Confirm the pages connected to the shared concierge `uNRNlv4oAycvcNAsQOvj` | to confirm |
 | Opportunities pipeline for leads | Handover #15 | to confirm |
