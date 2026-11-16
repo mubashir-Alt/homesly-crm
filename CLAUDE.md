@@ -28,6 +28,10 @@ Source: *Homesly GHL Build Handover* (30 Oct 2026). Operator: Mubashir Ahmed (su
 
 ## Chat widget deployment (as of 3 Nov 2026)
 
+**Reply style (16 Nov, Mubashir):** no greeting, no self-introduction, no "How can I help?"; answer the question in the first sentence (one short line only if the guest just says hello). Applied to all 10 live agents by replacing the old "Open with: Hi! I'm the Concierge…" and "Use the guest's first name once" rules. The widget's own welcome bubble is unchanged. Note: GHL shows GPT 4.1 "Retires 15 Dec": pick a replacement model before then.
+
+**Chat alerts to support@ (checked 16 Nov):** Central's workflow ran 10 times since 3 Nov; every "Notify team of new chat" step shows Success (To support@homeslystays.com, From noreply@bookings.centralhotel.uk). Repeat chats from the same guest within 24h are deliberately skipped. If support@ didn't receive them, check its spam/filters; bookings.centralhotel.uk is still in warm-up.
+
 All active agents: GPT 4.1, Auto-Pilot. Every hotel widget is **Live chat** type (only Live chat widgets can be filtered in the workflow trigger "Live chat is"). Each hotel concierge answers Live chat on its own widget only. Each notification workflow: trigger Customer replied + Reply channel = Live chat + Live chat is = <widget>; tags `chat-widget-lead` + `source-<hotel>`; 24h cooldown tag `chat-notified-<hotel>`; one internal email to support@homeslystays.com; sender domain set explicitly. All Published.
 
 ### Homesly Stays Ltd
