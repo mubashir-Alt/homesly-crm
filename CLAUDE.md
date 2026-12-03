@@ -128,6 +128,18 @@ Note: the 11 Nov session first built Hampton, Central and Coach House copies in 
 
 ---
 
+## Facebook ads tracking (3 Dec 2026, Coach House pilot)
+
+Ad account **Homesly_Main** (`act=671844319036797`, Business `1361344708797354`). Campaign "Coach House – Dec_26 Events Escape – Website Conversions": 4 ad sets (Kielder, Cragside & Alnwick, Hexham, Newcastle), ads land directly on the Cloudbeds booking engine `us2.cloudbeds.com/reservation/bH1k0r` with `#promo=grab28` (promo pre-fills; Cloudbeds preserves UTM query params placed before the `#`).
+
+- **Promo = channel:** GRAB28 is Facebook-only; the website promo (sheet "Coach House" column) is website-only. Never cross-publish, or attribution breaks.
+- **Per-hotel Meta pixels/datasets** exist in the business (Coach House = `775457222249070`, plus George, Park, Hampton, Station, County, Central, Woodman). Coach House pixel ID re-saved in Cloudbeds → Booking Engine → Analytics on 3 Dec; its booking-engine events (BookingEngineLoad, Initiate checkout, Purchase) had stopped ~6–10 Nov. Verified 3 Dec: fbq loads on the booking engine again. GA4 field in Cloudbeds is still empty.
+- **UTMs (Dhana's convention, fixed 3 Dec):** all 4 ads had `utm_source=fb+website` — changed to `utm_source=facebook` and published (this also pushed the drafted Kielder ad live with the campaign queue). Full string: `utm_source=facebook&utm_medium=paid_social&utm_campaign=coach_house_dec26_events_website_conversions&utm_term=<ad set>&utm_content=static`. Website links must use `utm_source=website`.
+- **Known gap:** the 4 ad sets optimize for `book_direct_form_lead` (fires on the hotel website's form), which can never fire for ad traffic landing on Cloudbeds — hence blank Results. Decision pending: switch optimization to a Cloudbeds event (Purchase, low volume ~2/mo; or Initiate checkout).
+- **Lead capture reality:** anonymous bounce-offs can't become GHL leads; only a retargeting audience (Initiate checkout minus Purchase, 14 days) can reach them. Contactable leads require an Instant Form ad set (→ GHL via Meta integration, ~£12/lead per golf-campaign history). Completed bookings reach GHL via the Cloudbeds webhook — promo code in payload → `promo-grab28` / website-promo tags (needs Vamshi; Coach House write-to-Homesly-Hotels still pending, handover item 4).
+
+---
+
 ## Nine-hotel portfolio map (internal: agents must never recite it)
 
 ### Scotland
