@@ -2,6 +2,16 @@
 
 Source: *Homesly GHL Build Handover* (30 Oct 2026). Operator: Mubashir Ahmed (support@homeslystays.com).
 
+## ⚠️ ARCHITECTURE CHANGE — per-hotel sub-accounts (verified in GHL 3 Dec 2026)
+
+**Every hotel now has its OWN GHL sub-account.** Another workstream built this (~early–22 Nov) without updating this file or the status page; the two-sub-account HUB/SPOKE sections below are **historical**. Mubashir's standing rule: **each hotel's workflows, widgets, agents and contacts live in that hotel's own sub-account.** Verify in GHL before building anything anywhere.
+
+Sub-accounts seen in the switcher (3 Dec): The Coach House Otterburn (`jGdmVzEOBkWSarriZNSo`), The Central Hotel Gloucester, The County Hotel Selkirk, The George Hotel Montrose, The Hampton Hotel Llandrindod Wells, The Park Hotel Montrose, The Station Hotel Portsoy, The Woodman Inn Burneston (`CFSpZXchyM7WriZxh7jn`), Homesly Guest Rooms (Berwick), plus: Homesly Hotels – MASTER, the old Homesly Hotels (`TXL1QCJ8…`) and Homesly Stays Ltd (`G6ABU3lQ…`) (still holding old copies), and unrelated accounts (Hull Guest House, Test Hotel CRM, GHL Training, Menetalk, Cold Emails Homesly Properties, Homesly London).
+
+**Coach House sub-account already holds (all Published):** Coach Hotel - Website (41 enrolled, updated 1 Dec); Coach House – Chat Notification; – Chat Lead Details; – **Cloudbeds reservations → GHL (Vamshi webhook)** (0 enrolled — see below); – **Facebook Lead Form (22 enrolled, updated 27 Nov — FB lead-form→GHL plumbing already works)**; – Guest review request; – Low rating review. Woodman's sub-account similarly has its own set (Golf Lead Published 26 Nov, guest auto-reply drafts 4 Nov). Assume every hotel sub-account has a parallel set.
+
+**Cloudbeds webhook migration gap (the one real break, 3 Dec):** Vamshi's sender still POSTs to the OLD workflows in Homesly Hotels/Stays Ltd (old Coach House copy got the 18 Nov tests; the new per-hotel workflow has 0 enrolled, "Fetch sample requests"). Needed from Vamshi, one change-set: (1) repoint each hotel's POST to that hotel's own sub-account workflow URL (Coach House: `https://services.leadconnectorhq.com/hooks/jGdmVzEOBkWSarriZNSo/webhook-trigger/jHFeTJ1HH4sNNFzwQ8C…` — copy the exact URL with the field's copy icon; same pattern per hotel from each workflow's Inbound-webhook trigger); (2) add `"promo_code"` to the payload. Payload as of 18 Nov: event, reservation_id, status, property, first_name, last_name, email, phone, check_in, check_out, room_type, adults, children, source, total, currency — **no promo field**. After switchover, retire the old copies.
+
 ## Rules
 
 - **Every workflow you build stays as Draft. A human publishes.** Never click Publish or toggle a workflow to Published, even if asked to "finish" or "go live". Tell the user it's ready for review and leave publishing to them.
