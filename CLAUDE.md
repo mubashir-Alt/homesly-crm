@@ -10,6 +10,22 @@ Sub-accounts seen in the switcher (3 Dec): The Coach House Otterburn (`jGdmVzEOB
 
 **Coach House sub-account already holds (all Published):** Coach Hotel - Website (41 enrolled, updated 1 Dec); Coach House – Chat Notification; – Chat Lead Details; – **Cloudbeds reservations → GHL (Vamshi webhook)** (0 enrolled — see below); – **Facebook Lead Form (22 enrolled, updated 27 Nov — FB lead-form→GHL plumbing already works)**; – Guest review request; – Low rating review. Woodman's sub-account similarly has its own set (Golf Lead Published 26 Nov, guest auto-reply drafts 4 Nov). Assume every hotel sub-account has a parallel set.
 
+**Per-hotel Cloudbeds webhook URLs (collected 3 Dec from each sub-account's "– Cloudbeds reservations → GHL (Vamshi webhook)" trigger).** All `https://services.leadconnectorhq.com/hooks/<locationId>/webhook-trigger/<id>`:
+
+| Hotel | Location ID | Trigger id | Workflow status |
+|---|---|---|---|
+| Coach House | `jGdmVzEOBkWSarriZNSo` | `jHFeTJ1HH4sNNFzwQ8Og` | Published, 0 |
+| Central | `i7vdHWX4MYQBCL8H7jUz` | `DTv9dfXUhYRD0u6Bf48L` | Published, 0 |
+| Park | `EhRN4DwqHUrntZ6hUF3s` | `jw2kNTmeenZxiU2w0zeI` | **Draft**, 0 |
+| Station | `XXHsv3hhDTB6L4UvPbZz` | `9c4836bc-893e-439f-aa63-4289f9e515e4` | Published, **2** (got 18 Nov tests — the only new-URL one Vamshi has hit) |
+| Woodman | `CFSpZXchyM7WriZxh7jn` | `Ap7sjwIBDEeNLIw17vLa` | Published, 0 |
+| County | `U8SPrnsOt5b0m4qqgu1D` | `BGjTzylg1OFimSH0Zn75` | Published, 0 |
+| Hampton | `0K5AzFZytBqrBaaj4dmM` | `bEsXseBcLfjgPuvAWFyw` | Published, 0 |
+| Berwick ("Homesly Stays –" workflow, Homesly Guest Rooms acct) | `5qFXZ1QCGuJ1MJ4UCM8m` | `DsdHQ2WASNtnwVuhbA84` | Published, 0 |
+| George | `TMmNivgQCIUHvz6Jj3En` | — no Cloudbeds workflow in the sub-account | — |
+
+⚠️ Trigger ids transcribed from screen: capital-I vs lowercase-l is ambiguous in GHL's font (risk in Coach House/Park/Woodman ids). Before go-live, copy each URL with the field's copy icon, or have Vamshi verify a test POST returns 200.
+
 **Cloudbeds webhook migration gap (the one real break, 3 Dec):** Vamshi's sender still POSTs to the OLD workflows in Homesly Hotels/Stays Ltd (old Coach House copy got the 18 Nov tests; the new per-hotel workflow has 0 enrolled, "Fetch sample requests"). Needed from Vamshi, one change-set: (1) repoint each hotel's POST to that hotel's own sub-account workflow URL (Coach House: `https://services.leadconnectorhq.com/hooks/jGdmVzEOBkWSarriZNSo/webhook-trigger/jHFeTJ1HH4sNNFzwQ8C…` — copy the exact URL with the field's copy icon; same pattern per hotel from each workflow's Inbound-webhook trigger); (2) add `"promo_code"` to the payload. Payload as of 18 Nov: event, reservation_id, status, property, first_name, last_name, email, phone, check_in, check_out, room_type, adults, children, source, total, currency — **no promo field**. After switchover, retire the old copies.
 
 ## Rules
