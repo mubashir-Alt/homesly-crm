@@ -37,6 +37,12 @@ Sub-accounts seen in the switcher (3 Dec): The Coach House Otterburn (`jGdmVzEOB
 - In every workflow's Settings, set the Sender Domain explicitly. Never leave it on "All domains" (see Tech notes 1 & 3).
 - Reply-to for all hotel teams: `support@homeslystays.com`.
 
+## Current focus (3 Dec 2026)
+
+- **Coach House Otterburn (Homesly Hotels) is an active workstream again** — Mubashir flagged it 3 Dec; specifics to be confirmed next session. Likely candidates from the build queue: welcome email workflow (item 9, blocked on Vamshi's Cloudbeds sync write-to-HUB) and the unused Stays Ltd Coach House copies awaiting deletion OK.
+- **GPT 4.1 retires 15 Dec** — all 10 live agents still run on it; replacement model not yet chosen.
+- Mubashir now works across two machines (Windows PC + Mac). Claude Code chats do NOT sync between them; this repo (pushed to GitHub) is the shared state — keep it updated and push after each session.
+
 ---
 
 ## Sub-accounts & IDs
