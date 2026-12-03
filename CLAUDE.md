@@ -168,6 +168,8 @@ Note: the 11 Nov session first built Hampton, Central and Coach House copies in 
 
 ## Facebook ads tracking (3 Dec 2026, Coach House pilot)
 
+**FINAL STRATEGY (decided 3 Dec, Mubashir+Dhana):** one campaign type per hotel — **Website Conversions**. Ad → hotel website → offer popup → form captures guest details into GHL → redirect to Cloudbeds with the promo auto-applied. Promo-per-channel: GRAB28 (FB popup only) vs DEC25-style website code (organic popup only); Cloudbeds coupon report = channel revenue split. Ads keep optimizing `book_direct_form_lead` (fires on the website form). No direct-to-Cloudbeds ad links, no separate lead campaign, no Purchase campaign. UTMs label source + select the popup's code; forms capture identity. (The direct-link approach and Purchase-switch discussion below are historical.)
+
 Ad account **Homesly_Main** (`act=671844319036797`, Business `1361344708797354`). Campaign "Coach House – Dec_26 Events Escape – Website Conversions": 4 ad sets (Kielder, Cragside & Alnwick, Hexham, Newcastle), ads land directly on the Cloudbeds booking engine `us2.cloudbeds.com/reservation/bH1k0r` with `#promo=grab28` (promo pre-fills; Cloudbeds preserves UTM query params placed before the `#`).
 
 - **Promo = channel:** GRAB28 is Facebook-only; the website promo (sheet "Coach House" column) is website-only. Never cross-publish, or attribution breaks.
