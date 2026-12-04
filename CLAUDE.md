@@ -41,6 +41,10 @@ Sub-accounts seen in the switcher (3 Dec): The Coach House Otterburn (`jGdmVzEOB
 - In every workflow's Settings, set the Sender Domain explicitly. Never leave it on "All domains" (see Tech notes 1 & 3).
 - Reply-to for all hotel teams: `support@homeslystays.com`.
 
+## Current focus (4 Dec 2026)
+
+**Park cutover (4 Dec, Mubashir's "yes fix park"):** investigation showed the 20 Nov per-hotel migration cut George over fully (new acct live, site on widget `6b0337cd…`, old Stays Ltd copies drafted) but left Park stranded: old Stays Ltd chat workflows drafted 20 Nov, new acct set never published ("awaiting approval" drafts built 4 Nov, draft-tested 26 Nov w/ test contacts), and the widget snippet REMOVED from theparkhotelmontrose.co.uk → no chat on Park site since ~20 Nov. Fixed 4 Dec: published in Park acct (`EhRN4DwqHUrntZ6hUF3s`): Chat Notification (sender bookings.theparkhotelmontrose.co.uk verified), Chat Lead Details, Website, Website alert emails (reviews + forms), FB Campaign, Low Rating Review Follow-up. Still Draft on purpose: Cloudbeds webhook (Vamshi not repointed), Guest review request (old Stays Ltd copy still Published & serving — flip the pair only after Vamshi stops old-acct pushes, else double emails), guest auto-replies E0–E7 (need content approval). **Next: reinstall widget on Park website** — Live chat widget "Park Hotel Montrose Chat" `6aff20f04c013122e27d6c81`, WPCode site-wide footer, 130px WhatsApp offset (snippet ready in session scratchpad). An unused "Park Hotel – All-in-one (Chat + WhatsApp)" widget also exists (23 Nov). Contact duplication across old/new accts (e.g. Craig Mcmitchell) = Vamshi dual-writing both pipes; ends when he kills the old push.
+
 ## Current focus (3 Dec 2026)
 
 - **Coach House Otterburn (Homesly Hotels) is an active workstream again** — Mubashir flagged it 3 Dec; specifics to be confirmed next session. Likely candidates from the build queue: welcome email workflow (item 9, blocked on Vamshi's Cloudbeds sync write-to-HUB) and the unused Stays Ltd Coach House copies awaiting deletion OK.
